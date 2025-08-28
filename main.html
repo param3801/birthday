@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Surprise for Vijay Bhaiya 🎉</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #111;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2.5em;
+      margin-bottom: 40px;
+      opacity: 1;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 1.2em;
+      background: #fdd365;
+      border: none;
+      color: #222;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    #surpriseContainer {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    #vijayImage {
+      width: 200px;
+      height: 250px;
+      border-radius: 50%;
+      margin-top: 20px;
+      border: 5px solid white;
+      box-shadow: 0 0 20px rgba(255,255,255,0.4);
+      animation: fadeInImage 2s ease-in-out forwards;
+      opacity: 0;
+    }
+
+    #message {
+  font-size: 1.5em;
+  margin-top: 30px;
+  max-width: 600px;
+  overflow: hidden;
+  word-wrap: break-word;
+  font-weight: 500;
+  border-right: 4px solid white;
+  animation: typing 7s steps(90, end), blink-caret 0.75s step-end infinite;
+  white-space: normal; /* Allow wrapping */
+}
+
+
+    @keyframes typing {
+      from { width: 0 }
+      to { width: 100% }
+    }
+
+    @keyframes blink-caret {
+      from, to { border-color: transparent }
+      50% { border-color: white }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0 }
+      to { opacity: 1 }
+    }
+
+    @keyframes fadeInImage {
+      to { opacity: 1 }
+    }
+
+    .balloon {
+      position: absolute;
+      bottom: -150px;
+      width: 60px;
+      height: 80px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      animation: floatUp 10s infinite ease-in;
+      opacity: 0.9;
+    }
+
+    .balloon::after {
+      content: '';
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      width: 2px;
+      height: 30px;
+      background: white;
+      transform: translateX(-50%);
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-120vh) scale(1.1); opacity: 0; }
+    }
+
+    canvas {
+      position: fixed;
+      pointer-events: none;
+      top: 0;
+      left: 0;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+  <h1>Hey Vijay Bhaiya 👋</h1>
+  <button onclick="revealSurprise()">🎁 Click to Reveal Your Surprise 🎉</button>
+
+  <div id="surpriseContainer">
+    <img id="vijayImage" src="vijay.png" alt="Vijay Bhaiya">
+    <div id="message"></div>
+  </div>
+
+  <canvas id="confettiCanvas"></canvas>
+
+  <script>
+    // Confetti effect
+    const canvas = document.getElementById('confettiCanvas');
+    const ctx = canvas.getContext('2d');
+    let confetti = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function createConfettiPiece() {
+      return {
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        color: `hsl(${Math.random() * 360}, 100%, 60%)`,
+        size: Math.random() * 10 + 5,
+        speedY: Math.random() * 3 + 2,
+        speedX: (Math.random() - 0.5) * 2
+      };
+    }
+
+    function updateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      confetti.forEach((c, i) => {
+        c.y += c.speedY;
+        c.x += c.speedX;
+        ctx.fillStyle = c.color;
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, c.size, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (c.y > canvas.height) {
+          confetti[i] = createConfettiPiece();
+        }
+      });
+      requestAnimationFrame(updateConfetti);
+    }
+
+    function startConfetti() {
+      confetti = new Array(100).fill().map(createConfettiPiece);
+      updateConfetti();
+    }
+
+    // Surprise logic
+    function revealSurprise() {
+      document.querySelector('button').style.display = 'none';
+      document.querySelector('h1').textContent = "🎉 Happy Birthday Vijay Bhaiya! 🎉";
+      document.getElementById('surpriseContainer').style.display = 'flex';
+
+      // Show Vijay image
+      document.getElementById('vijayImage').style.animationDelay = '1s';
+
+      // Create Balloons
+      const colors = ['#ff5e78', '#6a67ce', '#fdd365', '#4dd091', '#f76b1c'];
+      for (let i = 0; i < 20; i++) {
+        const balloon = document.createElement('div');
+        balloon.className = 'balloon';
+        balloon.style.left = `${Math.random() * 100}vw`;
+        balloon.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        balloon.style.animationDuration = `${6 + Math.random() * 5}s`;
+        document.body.appendChild(balloon);
+      }
+
+      // Play Music
+      const audio = new Audio('happy-birthday-357371.mp3');
+      audio.play();
+
+      // Start Confetti
+      startConfetti();
+
+      // Start Typing Message
+      const msg = "Wishing you joy, love, and success on your special day! You're truly one in a million, Vijay Bhaiya! 🎂💫";
+      let i = 0;
+      function typeWriter() {
+        if (i < msg.length) {
+          document.getElementById("message").textContent += msg.charAt(i);
+          i++;
+          setTimeout(typeWriter, 40);
+        }
+      }
+      setTimeout(typeWriter, 1000);
+    }
+  </script>
+</body>
+</html>
